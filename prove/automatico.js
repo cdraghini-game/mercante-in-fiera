@@ -1,0 +1,9 @@
+// Il mercante automatico (e uno, e due, e tre a tempo) sul telefono che tiene il banco e gioca.  node prove/automatico.js   (circa 25 secondi)
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),OUT=process.env.OUT||require('os').tmpdir(),src=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8'),ko=(c,m)=>{if(!c)throw Error(m)};
+(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true}),errs=[];await c.route('**/*',r=>r.request().url().startsWith('https://x.github.io')?r.fulfill({body:src,contentType:'text/html'}):/fonts\.g/.test(r.request().url())?r.continue():r.abort());
+const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('https://x.github.io/m/');await p.click('[data-a=apri]');await p.evaluate(()=>{ricevi({k:'j',i:'BOTAAA',n:'Ugo',t:1})});await p.fill('#fio [name=n]','Io');await p.click('#fio button');await p.waitForFunction(()=>ids().length===2);await p.click('[data-a=inizia]');
+await p.click('[data-a=vista]');await p.locator('.off button').nth(1).click();const t=Date.now();await p.screenshot({path:OUT+'/a-mie.png'});await p.waitForTimeout(3000);await p.evaluate(()=>offerta(ids().indexOf('BOTAAA'),0,7));
+await p.click('[data-a=vista]');await p.waitForFunction(()=>S.a.u===1,null,{timeout:9000});await p.screenshot({path:OUT+'/a-banco.png',fullPage:true});ko(Date.now()-t>8500,'il conto non è ripartito');
+await p.waitForFunction(()=>S.a.u===3,null,{timeout:10000});ko(await p.evaluate(()=>S.a.w===ids().indexOf('BOTAAA')&&S.a.b===7&&bor(S.a.w)===73),'venduto male');
+await p.evaluate(()=>{while(S.a.n+1<S.a.d){lotto(S.a.n+1);while(S.a.u<3)batti()}apriGiro();fermo=0;gira()});await p.screenshot({path:OUT+'/a-giro.png',fullPage:true});
+console.log('automatico: errori',errs);await b.close();process.exit(errs.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});
